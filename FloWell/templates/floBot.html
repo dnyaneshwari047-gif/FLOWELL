@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FloBot | FloWell</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="flobot-page">
+
+    <!-- Navbar -->
+    <nav class="flobot-navbar">
+        <h2>🌸 FloWell</h2>
+
+        <div class="flobot-nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <main class="flobot-container">
+
+        <!-- Heading -->
+        <section class="flobot-heading">
+            <p class="flobot-eyebrow">YOUR PERSONAL WELLNESS COMPANION</p>
+            <h1>Meet FloBot 🤖</h1>
+            <p>
+                Have questions about periods, menstrual health or self-care?
+                FloBot is here to help you learn.
+            </p>
+        </section>
+
+        <!-- Chatbot -->
+        <section class="flobot-chat-card">
+
+            <div class="flobot-chat-header">
+                <div class="flobot-avatar">🌸</div>
+
+                <div>
+                    <h2>FloBot Assistant</h2>
+                    <p><span class="flobot-status"></span> Ready to help</p>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="flobot-messages" id="chatMessages">
+
+                <div class="bot-message">
+                    <div class="message-avatar">🌸</div>
+                    <div class="message-content">
+                        <p>
+                            Hey there! 💗 I'm FloBot, your menstrual
+                            health learning assistant.
+                        </p>
+                        <p>
+                            Ask me about periods, cycle phases,
+                            symptoms, hygiene or self-care!
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Suggested Questions -->
+            <div class="flobot-suggestions">
+                <p>Try asking:</p>
+
+                <div class="suggestion-buttons">
+                    <button type="button" onclick="askQuestion('What is a menstrual cycle?')">
+                        What is a menstrual cycle?
+                    </button>
+
+                    <button type="button" onclick="askQuestion('Why do period cramps happen?')">
+                        Why do cramps happen?
+                    </button>
+
+                    <button type="button" onclick="askQuestion('What are PMS symptoms?')">
+                        What are PMS symptoms?
+                    </button>
+
+                    <button type="button" onclick="askQuestion('How can I maintain period hygiene?')">
+                        Period hygiene tips
+                    </button>
+                </div>
+            </div>
+
+            <!-- Message Input -->
+            <form class="flobot-input-area" id="chatForm">
+
+                <input
+                    type="text"
+                    id="userMessage"
+                    placeholder="Type your question here..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">Send ➤</button>
+
+            </form>
+
+        </section>
+
+        <!-- Disclaimer -->
+        <section class="flobot-disclaimer">
+            <h3>💗 A Gentle Reminder</h3>
+
+            <p>
+                FloBot provides general menstrual health education
+                and wellness information. It does not diagnose
+                medical conditions or replace professional medical advice.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="flobot-footer">
+        Made with 💗 by FloWell | Your wellness matters
+    </footer>
+
+    <!-- Chatbot JavaScript -->
+    <script>
+        const chatForm = document.getElementById("chatForm");
+        const userInput = document.getElementById("userMessage");
+        const chatMessages = document.getElementById("chatMessages");
+
+        function addMessage(message, sender) {
+            const messageDiv = document.createElement("div");
+
+            messageDiv.className =
+                sender === "user" ? "user-message" : "bot-message";
+
+            const avatar = document.createElement("div");
+            avatar.className = "message-avatar";
+            avatar.textContent = sender === "user" ? "👩" : "🌸";
+
+            const content = document.createElement("div");
+            content.className = "message-content";
+
+            const paragraph = document.createElement("p");
+            paragraph.textContent = message;
+
+            content.appendChild(paragraph);
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(content);
+
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        async function askQuestion(question) {
+            userInput.value = question;
+            await sendMessage(question);
+        }
+
+        async function sendMessage(message) {
+            if (!message.trim()) return;
+
+            addMessage(message, "user");
+            userInput.value = "";
+
+            try {
+                const response = await fetch("/flobot", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ message: message })
+                });
+
+                const data = await response.json();
+
+                addMessage(
+                    data.reply || "Sorry, I couldn't understand that question.",
+                    "bot"
+                );
+
+            } catch (error) {
+                addMessage(
+                    "Sorry! Something went wrong. Please try again.",
+                    "bot"
+                );
+            }
+        }
+
+        chatForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const message = userInput.value.trim();
+
+            if (message) {
+                sendMessage(message);
+            }
+        });
+    </script>
+
+</body>
+</html>

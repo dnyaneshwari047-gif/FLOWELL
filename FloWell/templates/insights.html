@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Health Insights | FloWell</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="insights-page">
+
+    <!-- NAVBAR -->
+    <header class="insights-topbar">
+
+        <a href="{{ url_for('dashboard') }}" class="insights-brand">
+            🌸 FloWell
+        </a>
+
+        <div class="insights-actions">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('dashboard') }}">← Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+    </header>
+
+
+    <main class="insights-container">
+
+        <!-- PAGE HEADING -->
+        <section class="insights-heading">
+
+            <span class="insights-eyebrow">
+                UNDERSTAND YOUR WELLNESS 🌷
+            </span>
+
+            <h1>Health Insights & Reports</h1>
+
+            <p>
+                Your personal wellness records, brought together
+                to help you understand your patterns.
+            </p>
+
+        </section>
+
+
+        <!-- OVERVIEW CARDS -->
+        <section class="insights-overview">
+
+            <div class="insight-stat-card pink-stat">
+
+                <div class="insight-stat-icon">🌸</div>
+
+                <p>Total Cycles</p>
+
+                <h2>{{ total_cycles }}</h2>
+
+                <span>Recorded cycle entries</span>
+
+            </div>
+
+
+            <div class="insight-stat-card lavender-stat">
+
+                <div class="insight-stat-icon">📅</div>
+
+                <p>Average Cycle Length</p>
+
+                <h2>
+                    {% if average_cycle_length is not none %}
+                        {{ average_cycle_length }} days
+                    {% else %}
+                        --
+                    {% endif %}
+                </h2>
+
+                <span>Based on recorded cycle lengths</span>
+
+            </div>
+
+
+            <div class="insight-stat-card peach-stat">
+
+                <div class="insight-stat-icon">🩷</div>
+
+                <p>Symptom Entries</p>
+
+                <h2>{{ total_symptom_entries }}</h2>
+
+                <span>Recorded symptom logs</span>
+
+            </div>
+
+
+            <div class="insight-stat-card green-stat">
+
+                <div class="insight-stat-icon">🌼</div>
+
+                <p>Mood Entries</p>
+
+                <h2>{{ total_mood_entries }}</h2>
+
+                <span>Recorded mood logs</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- CYCLE INSIGHTS -->
+        <section class="insights-section">
+
+            <div class="insights-section-heading">
+                <span>🌷</span>
+
+                <div>
+                    <h2>Cycle Overview</h2>
+                    <p>Your previously recorded menstrual cycles.</p>
+                </div>
+            </div>
+
+
+            {% if cycles %}
+
+                <div class="insights-table-wrapper">
+
+                    <table class="insights-table">
+
+                        <thead>
+                            <tr>
+                                <th>Cycle Start Date</th>
+                                <th>Cycle End Date</th>
+                                <th>Cycle Length</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for cycle in cycles %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ cycle.start_date.strftime('%d %B, %Y') }}
+                                    </td>
+
+                                    <td>
+                                        {% if cycle.end_date %}
+                                            {{ cycle.end_date.strftime('%d %B, %Y') }}
+                                        {% else %}
+                                            Not recorded
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {{ cycle.get('cycle_length', '--') }} days
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="insights-empty">
+                    <span>🌸</span>
+                    <h3>No cycle records yet</h3>
+                    <p>Start recording your periods in the Period Tracker.</p>
+
+                    <a href="{{ url_for('tracker') }}">
+                        Open Period Tracker →
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- SYMPTOM ANALYSIS -->
+        <section class="insights-section">
+
+            <div class="insights-section-heading">
+                <span>🩷</span>
+
+                <div>
+                    <h2>Symptom Analysis</h2>
+                    <p>Frequently recorded symptoms from your entries.</p>
+                </div>
+            </div>
+
+
+            {% if symptom_frequency %}
+
+                <div class="insights-analysis-list">
+
+                    {% for symptom, count in symptom_frequency %}
+
+                        <div class="analysis-item">
+
+                            <div class="analysis-item-info">
+                                <span>{{ symptom }}</span>
+                                <strong>{{ count }} entries</strong>
+                            </div>
+
+                            <div class="analysis-progress">
+                                <div
+                                    class="analysis-progress-fill symptom-progress"
+                                    style="width: {{ (count / symptom_frequency[0][1] * 100) | round(1) }}%;">
+                                </div>
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="insights-empty">
+                    <span>🌼</span>
+                    <h3>No symptoms recorded yet</h3>
+                    <p>Your symptom analysis will appear after your first entry.</p>
+
+                    <a href="{{ url_for('symptoms') }}">
+                        Open Symptom Tracker →
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- MOOD ANALYSIS -->
+        <section class="insights-section">
+
+            <div class="insights-section-heading">
+                <span>🌈</span>
+
+                <div>
+                    <h2>Mood Analysis</h2>
+                    <p>A summary of the emotions you have recorded.</p>
+                </div>
+            </div>
+
+
+            {% if mood_summary %}
+
+                <div class="mood-insights-grid">
+
+                    {% for mood, count in mood_summary %}
+
+                        <div class="mood-insight-card">
+
+                            <span class="mood-insight-emoji">
+
+                                {% if mood == "Happy" %}
+                                    😊
+                                {% elif mood == "Calm" %}
+                                    😌
+                                {% elif mood == "Loved" %}
+                                    🥰
+                                {% elif mood == "Energetic" %}
+                                    ⚡
+                                {% elif mood == "Sad" %}
+                                    😔
+                                {% elif mood == "Anxious" %}
+                                    😟
+                                {% elif mood == "Stressed" %}
+                                    😣
+                                {% elif mood == "Irritated" %}
+                                    😠
+                                {% elif mood == "Tired" %}
+                                    😴
+                                {% else %}
+                                    😕
+                                {% endif %}
+
+                            </span>
+
+                            <h3>{{ mood }}</h3>
+
+                            <p>{{ count }} times recorded</p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="insights-empty">
+                    <span>💗</span>
+                    <h3>No mood entries yet</h3>
+                    <p>Your mood summary will appear after your first entry.</p>
+
+                    <a href="{{ url_for('mood') }}">
+                        Open Mood Journal →
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- WELLNESS NOTE -->
+        <section class="insights-wellness-note">
+
+            <span>💡</span>
+
+            <div>
+                <h3>A Note About Your Insights</h3>
+
+                <p>
+                    These reports are based on the information you
+                    have recorded in FloWell. They help you observe
+                    personal patterns but are not medical diagnoses
+                    or predictions.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="insights-footer">
+            Made with 💗 for your well-being | FloWell
+        </footer>
+
+    </main>
+
+</body>
+</html>

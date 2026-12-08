@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FloWell | My Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- TOP NAVBAR -->
+    <header class="dashboard-topbar">
+
+        <a href="{{ url_for('dashboard') }}" class="dashboard-brand">
+            🌸 FloWell
+        </a>
+
+        <div class="dashboard-top-right">
+
+            <span>
+                Welcome, {{ session.get('user_name', 'User') }}
+            </span>
+
+            <a href="{{ url_for('home') }}" class="dashboard-logout">
+                🏠 Home
+            </a>
+
+            <a href="{{ url_for('logout') }}" class="dashboard-logout">
+                Logout ↗
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="dashboard-sidebar">
+
+            <p class="sidebar-heading">MY WELLNESS SPACE</p>
+
+            <a href="{{ url_for('dashboard') }}" class="dashboard-nav active">
+                <span>🏠</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('tracker') }}" class="dashboard-nav">
+                <span>🌸</span> Period Tracker
+            </a>
+
+            <a href="{{ url_for('symptoms') }}" class="dashboard-nav">
+                <span>🩷</span> Symptom Tracker
+            </a>
+
+            <a href="{{ url_for('mood') }}" class="dashboard-nav">
+                <span>🌼</span> Mood Journal
+            </a>
+
+            <a href="{{ url_for('nutrition') }}" class="dashboard-nav">
+                <span>🥗</span> Nutrition & Self-care
+            </a>
+
+            <a href="{{ url_for('education') }}" class="dashboard-nav">
+                <span>📚</span> Health Education
+            </a>
+
+            <a href="{{ url_for('flobot') }}" class="dashboard-nav">
+                <span>🤖</span> FloBot Assistant
+            </a>
+
+            <a href="{{ url_for('insights') }}" class="dashboard-nav">
+                <span>📊</span> Health Insights
+            </a>
+
+            <!-- REMINDERS LINK ADDED -->
+            <a href="{{ url_for('reminders') }}" class="dashboard-nav">
+                <span>🔔</span> Reminders
+            </a>
+
+            <a href="{{ url_for('profile') }}" class="dashboard-nav">
+                <span>👤</span> My Profile
+            </a>
+
+            <div class="dashboard-sidebar-note">
+                💗 Take a moment for yourself.
+
+                <p>
+                    Your health, comfort and well-being matter.
+                </p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <!-- WELCOME -->
+            <section class="dashboard-welcome-header">
+
+                <p class="dashboard-eyebrow">
+                    YOUR PERSONAL WELLNESS SPACE
+                </p>
+
+                <h1>
+                    Hello, {{ session.get('user_name', 'Beautiful') }}! 🌷
+                </h1>
+
+                <p>
+                    Welcome back. Let's make today a little more mindful.
+                </p>
+
+            </section>
+
+
+            <!-- BANNER -->
+            <section class="dashboard-banner">
+
+                <div>
+                    <h2>Your Body. Your Rhythm.</h2>
+
+                    <p>
+                        FloWell is here to help you understand your
+                        menstrual health, track your wellness journey
+                        and build better self-care habits.
+                    </p>
+                </div>
+
+                <div class="dashboard-banner-flower">
+                    🌷
+                </div>
+
+            </section>
+
+
+            <!-- FEATURES -->
+            <section class="dashboard-features">
+
+                <div class="dashboard-section-heading">
+                    <h2>Explore Your Wellness</h2>
+                    <span>Your wellness journey starts here ♡</span>
+                </div>
+
+
+                <div class="dashboard-feature-grid">
+
+                    <a href="{{ url_for('tracker') }}" class="dashboard-feature-card">
+                        <div class="dashboard-feature-icon pink-icon">🌸</div>
+                        <h3>Period Tracker</h3>
+                        <p>Record your cycle dates and view estimated upcoming periods.</p>
+                        <span>Explore →</span>
+                    </a>
+
+
+                    <a href="{{ url_for('symptoms') }}" class="dashboard-feature-card">
+                        <div class="dashboard-feature-icon blue-icon">🩷</div>
+                        <h3>Symptom Tracker</h3>
+                        <p>Record cramps, headaches and other daily symptoms.</p>
+                        <span>Explore →</span>
+                    </a>
+
+
+                    <a href="{{ url_for('mood') }}" class="dashboard-feature-card">
+                        <div class="dashboard-feature-icon lavender-icon">🌼</div>
+                        <h3>Mood Journal</h3>
+                        <p>Track your moods and maintain personal journal entries.</p>
+                        <span>Explore →</span>
+                    </a>
+
+
+                    <a href="{{ url_for('nutrition') }}" class="dashboard-feature-card">
+                        <div class="dashboard-feature-icon green-icon">🥗</div>
+                        <h3>Nutrition & Self-care</h3>
+                        <p>Discover nutrition tips and simple self-care practices.</p>
+                        <span>Explore →</span>
+                    </a>
+
+
+                    <a href="{{ url_for('education') }}" class="dashboard-feature-card">
+                        <div class="dashboard-feature-icon yellow-icon">📚</div>
+                        <h3>Health Education</h3>
+                        <p>Explore menstrual health information and educational resources.</p>
+                        <span>Explore →</span>
+                    </a>
+
+
+                    <a href="{{ url_for('flobot') }}" class="dashboard-feature-card">
+                        <div class="dashboard-feature-icon peach-icon">🤖</div>
+                        <h3>FloBot Assistant</h3>
+                        <p>Get answers to general menstrual health and wellness questions.</p>
+                        <span>Explore →</span>
+                    </a>
+
+
+                    <a href="{{ url_for('insights') }}" class="dashboard-feature-card">
+                        <div class="dashboard-feature-icon blue-icon">📊</div>
+                        <h3>Health Insights</h3>
+                        <p>Review your recorded cycle and wellness information.</p>
+                        <span>Explore →</span>
+                    </a>
+
+
+                    <!-- REMINDERS CARD ADDED -->
+                    <a href="{{ url_for('reminders') }}" class="dashboard-feature-card">
+                        <div class="dashboard-feature-icon pink-icon">🔔</div>
+                        <h3>Reminders</h3>
+                        <p>Set reminders for periods, medication and daily self-care.</p>
+                        <span>Explore →</span>
+                    </a>
+
+
+                    <a href="{{ url_for('profile') }}" class="dashboard-feature-card">
+                        <div class="dashboard-feature-icon lavender-icon">👤</div>
+                        <h3>My Profile</h3>
+                        <p>View and manage your personal account information.</p>
+                        <span>Explore →</span>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- WELLNESS NOTE -->
+            <section class="dashboard-wellness-note">
+
+                <div class="wellness-note-icon">💗</div>
+
+                <div>
+                    <h3>A Gentle Reminder</h3>
+
+                    <p>
+                        Every body is different. Listen to your body,
+                        take rest when needed and remember that
+                        self-care is important.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                Made with love ♡ FloWell | Your Wellness Companion
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

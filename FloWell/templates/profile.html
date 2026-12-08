@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | FloWell</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="profile-page">
+
+    <!-- NAVBAR -->
+    <nav class="profile-navbar">
+
+        <a href="{{ url_for('dashboard') }}" class="profile-brand">
+            🌸 FloWell
+        </a>
+
+        <div>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout ↗</a>
+        </div>
+
+    </nav>
+
+
+    <main class="profile-container">
+
+        <!-- PAGE HEADING -->
+        <header class="profile-heading">
+
+            <span class="profile-eyebrow">
+                YOUR PERSONAL SPACE
+            </span>
+
+            <h1>My Profile 🌷</h1>
+
+            <p>Manage your account and view your personal information.</p>
+
+        </header>
+
+
+        <!-- PROFILE CARD -->
+        <section class="profile-card">
+
+            <div class="profile-avatar">
+                {{ user.name[0] | upper }}
+            </div>
+
+            <h2>{{ user.name }}</h2>
+
+            <span class="profile-member-label">
+                FloWell Member
+            </span>
+
+            <p class="profile-welcome">
+                Your wellness journey matters. Keep taking care of yourself! 💗
+            </p>
+
+        </section>
+
+
+        <!-- PERSONAL INFORMATION -->
+        <section class="profile-info-section">
+
+            <div class="profile-section-heading">
+                <h2>Personal Information</h2>
+                <p>Your registered account details.</p>
+            </div>
+
+
+            <div class="profile-info-grid">
+
+                <div class="profile-info-box">
+                    <span class="profile-info-icon">👤</span>
+
+                    <div>
+                        <label>Full Name</label>
+                        <p>{{ user.name }}</p>
+                    </div>
+                </div>
+
+
+                <div class="profile-info-box">
+                    <span class="profile-info-icon">✉️</span>
+
+                    <div>
+                        <label>Email Address</label>
+                        <p>{{ user.email }}</p>
+                    </div>
+                </div>
+
+
+                <div class="profile-info-box">
+                    <span class="profile-info-icon">🌸</span>
+
+                    <div>
+                        <label>Account Status</label>
+                        <p>Active Member</p>
+                    </div>
+                </div>
+
+
+                <div class="profile-info-box">
+                    <span class="profile-info-icon">💗</span>
+
+                    <div>
+                        <label>Platform</label>
+                        <p>FloWell Wellness Companion</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE NOTE -->
+        <section class="profile-note">
+
+            <div>🌷</div>
+
+            <section>
+                <h3>A Gentle Reminder</h3>
+
+                <p>
+                    Your health journey is unique. Listen to your body,
+                    celebrate small progress and make time for yourself.
+                </p>
+            </section>
+
+        </section>
+
+
+        <!-- ACTION BUTTONS -->
+        <div class="profile-actions">
+
+            <a href="{{ url_for('dashboard') }}" class="profile-dashboard-btn">
+                ← Back to Dashboard
+            </a>
+
+            <a href="{{ url_for('logout') }}" class="profile-logout-btn">
+                Logout ↗
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <footer class="profile-footer">
+        Made with love ♡ FloWell | Your Wellness Companion
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reminders | FloWell</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="reminders-page">
+
+    <nav class="reminders-navbar">
+        <a href="{{ url_for('dashboard') }}" class="reminders-brand">FloWell 🌸</a>
+
+        <div>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout ↗</a>
+        </div>
+    </nav>
+
+    <main class="reminders-container">
+
+        <header class="reminders-heading">
+            <span class="reminders-eyebrow">A LITTLE CARE, EVERY DAY</span>
+            <h1>Reminders & Notifications 🌷</h1>
+            <p>Stay organised and never miss an important self-care moment.</p>
+        </header>
+
+        <section class="reminder-form-card">
+            <h2>＋ Create a Reminder</h2>
+            <p class="reminder-subtitle">Add something important to remember.</p>
+
+            <form method="POST" action="{{ url_for('reminders') }}">
+
+                <div class="reminder-form-group">
+                    <label for="reminder_title">Reminder Title *</label>
+                    <input
+                        type="text"
+                        id="reminder_title"
+                        name="reminder_title"
+                        placeholder="e.g. Take vitamins"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="reminder-form-row">
+
+                    <div class="reminder-form-group">
+                        <label for="reminder_type">Reminder Type *</label>
+                        <select id="reminder_type" name="reminder_type" required>
+                            <option value="">Select type</option>
+                            <option value="Period">Period</option>
+                            <option value="Medication">Medication</option>
+                            <option value="Self-Care">Self-Care</option>
+                            <option value="Hydration">Hydration</option>
+                            <option value="Appointment">Appointment</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="reminder-form-group">
+                        <label for="reminder_date">Reminder Date *</label>
+                        <input
+                            type="date"
+                            id="reminder_date"
+                            name="reminder_date"
+                            min="{{ today }}"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="reminder-form-group">
+                    <label for="reminder_note">Additional Note</label>
+                    <textarea
+                        id="reminder_note"
+                        name="reminder_note"
+                        rows="3"
+                        placeholder="Add a small note (optional)..."
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="reminder-submit-btn">
+                    Save Reminder →
+                </button>
+
+            </form>
+        </section>
+
+        <section class="reminder-list-section">
+
+            <div class="reminder-list-heading">
+                <div>
+                    <h2>Your Reminders</h2>
+                    <p>All your upcoming reminders in one place.</p>
+                </div>
+                <span class="reminder-count">{{ reminders|length }} Saved</span>
+            </div>
+
+            {% if reminders %}
+
+                <div class="reminder-list">
+
+                    {% for reminder in reminders %}
+
+                        <article class="reminder-card">
+
+                            <div class="reminder-icon">
+                                {% if reminder.reminder_type == "Period" %}
+                                    🌸
+                                {% elif reminder.reminder_type == "Medication" %}
+                                    💊
+                                {% elif reminder.reminder_type == "Self-Care" %}
+                                    🧖‍♀️
+                                {% elif reminder.reminder_type == "Hydration" %}
+                                    💧
+                                {% elif reminder.reminder_type == "Appointment" %}
+                                    📅
+                                {% else %}
+                                    💗
+                                {% endif %}
+                            </div>
+
+                            <div class="reminder-details">
+                                <h3>{{ reminder.reminder_title }}</h3>
+                                <span class="reminder-category">
+                                    {{ reminder.reminder_type }}
+                                </span>
+
+                                {% if reminder.reminder_note %}
+                                    <p>{{ reminder.reminder_note }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div class="reminder-date">
+                                <span>REMINDER DATE</span>
+                                <strong>{{ reminder.reminder_date.strftime('%d %b %Y') }}</strong>
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="reminders-empty">
+                    <div>🗓️</div>
+                    <h3>No reminders yet</h3>
+                    <p>Create your first reminder to stay on track with your wellness routine.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <div class="reminder-wellness-note">
+            <span>💗</span>
+            <p>Small reminders can make a big difference. Take care of yourself, one day at a time.</p>
+        </div>
+
+    </main>
+
+    <footer class="reminders-footer">
+        Made with care for your wellness · FloWell 🌸
+    </footer>
+
+</body>
+</html>

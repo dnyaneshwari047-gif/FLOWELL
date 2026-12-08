@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join FloWell | Your Wellness Journey</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="auth-page">
+    <nav class="top-nav">
+        <a href="/" class="brand">🌸 FloWell</a>
+        <a href="{{ url_for('login') }}" class="nav-link">
+            Already have an account? <b>Login</b>
+        </a>
+    </nav>
+
+    <main class="auth-container">
+        <section class="welcome-section">
+            <span class="tiny-label">YOUR LITTLE WELLNESS SPACE ♡</span>
+            <h1>A little care,<br>a lot of <span>self-love.</span></h1>
+            <p>
+                Understand your cycle, track your feelings
+                and make every phase a little easier.
+            </p>
+            <div class="flower-art">🌷 🦋 🌸</div>
+            <div class="quote">"Your body deserves kindness, every day."</div>
+        </section>
+
+        <section class="form-card">
+            <div class="form-heading">
+                <span class="form-icon">🎀</span>
+                <h2>Create your account</h2>
+                <p>Let's begin your wellness journey!</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <form action="{{ url_for('register') }}" method="POST">
+                <div class="form-group">
+                    <label>Full name</label>
+                    <input type="text" name="name"
+                           placeholder="Your lovely name"
+                           autocomplete="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email address</label>
+                    <input type="email" name="email"
+                           placeholder="you@example.com"
+                           autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password"
+                           placeholder="Create a password"
+                           minlength="8" autocomplete="new-password" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm password</label>
+                    <input type="password" name="confirm_password"
+                           placeholder="Enter password again"
+                           minlength="8" autocomplete="new-password" required>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Create my account ♡
+                </button>
+            </form>
+
+            <p class="form-footer">
+                Already part of FloWell?
+                <a href="{{ url_for('login') }}">Login here</a>
+            </p>
+            <p class="privacy-note">🔒 Your wellness journey is personal.</p>
+        </section>
+    </main>
+
+    <footer>Made with ♡ for your wellness journey · FloWell</footer>
+</div>
+
+</body>
+</html>

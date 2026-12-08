@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrition & Self-Care | FloWell</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="nutrition-page">
+
+    <!-- Navigation -->
+    <nav class="nutrition-navbar">
+        <h2>🌸 FloWell</h2>
+
+        <div class="nutrition-nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <main class="nutrition-container">
+
+        <!-- Page Heading -->
+        <section class="nutrition-heading">
+            <p class="nutrition-eyebrow">NOURISH • REST • RECHARGE</p>
+
+            <h1>Nutrition & Self-Care 💗</h1>
+
+            <p>
+                Take care of yourself with balanced nutrition,
+                hydration and little moments of self-care.
+            </p>
+        </section>
+
+        <!-- Introduction -->
+        <section class="nutrition-intro">
+            <h2>Your Body Deserves Care 🌷</h2>
+
+            <p>
+                Small healthy habits can support your overall
+                well-being throughout your menstrual cycle.
+                Give yourself time, rest and nourishment.
+            </p>
+        </section>
+
+        <!-- Nutrition Section -->
+        <section class="nutrition-section">
+
+            <div class="nutrition-section-heading">
+                <h2>🥗 Nutrition for Every Cycle Phase</h2>
+                <p>Explore some food choices for different phases of your cycle.</p>
+            </div>
+
+            <div class="nutrition-grid">
+
+                <div class="nutrition-card">
+                    <div class="nutrition-icon">🌷</div>
+                    <h3>Menstrual Phase</h3>
+                    <p class="nutrition-subtitle">During your period</p>
+
+                    <ul>
+                        <li>Spinach and leafy vegetables</li>
+                        <li>Lentils and beans</li>
+                        <li>Dates and nuts</li>
+                        <li>Iron-rich foods</li>
+                    </ul>
+                </div>
+
+                <div class="nutrition-card">
+                    <div class="nutrition-icon">🌱</div>
+                    <h3>Follicular Phase</h3>
+                    <p class="nutrition-subtitle">After your period</p>
+
+                    <ul>
+                        <li>Fresh seasonal fruits</li>
+                        <li>Whole grains</li>
+                        <li>Green vegetables</li>
+                        <li>Protein-rich foods</li>
+                    </ul>
+                </div>
+
+                <div class="nutrition-card">
+                    <div class="nutrition-icon">🌼</div>
+                    <h3>Ovulation Phase</h3>
+                    <p class="nutrition-subtitle">Around mid-cycle</p>
+
+                    <ul>
+                        <li>Berries and citrus fruits</li>
+                        <li>Colourful vegetables</li>
+                        <li>Seeds and nuts</li>
+                        <li>Whole grains</li>
+                    </ul>
+                </div>
+
+                <div class="nutrition-card">
+                    <div class="nutrition-icon">🌙</div>
+                    <h3>Luteal Phase</h3>
+                    <p class="nutrition-subtitle">Before your next period</p>
+
+                    <ul>
+                        <li>Bananas</li>
+                        <li>Dark chocolate</li>
+                        <li>Almonds and walnuts</li>
+                        <li>Complex carbohydrates</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Hydration Section -->
+        <section class="nutrition-section">
+
+            <div class="nutrition-section-heading">
+                <h2>💧 Hydration Habits</h2>
+                <p>Simple ways to maintain healthy hydration.</p>
+            </div>
+
+            <div class="nutrition-tips">
+
+                <div class="nutrition-tip">
+                    <span>🥤</span>
+                    <div>
+                        <h3>Drink Enough Water</h3>
+                        <p>Stay hydrated throughout the day.</p>
+                    </div>
+                </div>
+
+                <div class="nutrition-tip">
+                    <span>🍵</span>
+                    <div>
+                        <h3>Enjoy Warm Drinks</h3>
+                        <p>Try warm water or caffeine-free herbal tea.</p>
+                    </div>
+                </div>
+
+                <div class="nutrition-tip">
+                    <span>🍉</span>
+                    <div>
+                        <h3>Eat Water-Rich Foods</h3>
+                        <p>Include cucumber, watermelon and oranges.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Self Care Section -->
+        <section class="nutrition-section">
+
+            <div class="nutrition-section-heading">
+                <h2>🧘 Self-Care Suggestions</h2>
+                <p>Make time for yourself and your well-being.</p>
+            </div>
+
+            <div class="nutrition-grid">
+
+                <div class="nutrition-card selfcare-card">
+                    <div class="nutrition-icon">😴</div>
+                    <h3>Rest Well</h3>
+                    <p>
+                        Maintain a regular sleep schedule
+                        and allow yourself to rest.
+                    </p>
+                </div>
+
+                <div class="nutrition-card selfcare-card">
+                    <div class="nutrition-icon">🚶‍♀️</div>
+                    <h3>Gentle Movement</h3>
+                    <p>
+                        Try walking, stretching or gentle yoga
+                        if you feel comfortable.
+                    </p>
+                </div>
+
+                <div class="nutrition-card selfcare-card">
+                    <div class="nutrition-icon">🛁</div>
+                    <h3>Relax</h3>
+                    <p>
+                        A warm bath or heating pad may help
+                        ease period discomfort.
+                    </p>
+                </div>
+
+                <div class="nutrition-card selfcare-card">
+                    <div class="nutrition-icon">💗</div>
+                    <h3>Care for Your Mind</h3>
+                    <p>
+                        Take breaks, journal your feelings
+                        and do things you enjoy.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Wellness Reminder -->
+        <section class="nutrition-note">
+            <h3>🌸 A Gentle Reminder</h3>
+
+            <p>
+                Every body is different. These suggestions are
+                general wellness information, not medical advice.
+                If you experience severe pain or unusual symptoms,
+                consult a healthcare professional.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="nutrition-footer">
+        Made with 💗 by FloWell | Your wellness matters
+    </footer>
+
+</body>
+</html>

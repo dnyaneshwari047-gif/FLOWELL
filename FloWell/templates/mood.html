@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloWell | Your Wellness Companion</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <h2>🌸 FloWell</h2>
+
+        <div>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#contact">Contact</a>
+
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <span>YOUR PERSONAL WELLNESS SPACE 🌷</span>
+
+        <h1>
+            Understand Your Flow.<br>
+            Embrace Your Wellness.
+        </h1>
+
+        <p>
+            Your personal space to track, understand and
+            care for your menstrual health.
+        </p>
+
+        {% if session.get('user_id') %}
+            <a href="{{ url_for('dashboard') }}" class="primary-btn">
+                Go to Dashboard →
+            </a>
+        {% else %}
+            <a href="{{ url_for('register') }}" class="primary-btn">
+                Get Started →
+            </a>
+
+            <p>
+                Already have an account?
+                <a href="{{ url_for('login') }}">Login here</a>
+            </p>
+        {% endif %}
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+
+        <div class="about-container">
+
+            <div class="about-content">
+
+                <span class="section-tag">GET TO KNOW US 🌷</span>
+
+                <h2>
+                    A Little More Love,
+                    <span>A Little More Understanding.</span>
+                </h2>
+
+                <p class="about-intro">
+                    FloWell is your personal menstrual wellness
+                    companion, designed to make understanding
+                    your body easier, more comfortable and
+                    more empowering.
+                </p>
+
+                <p>
+                    From tracking your periods and recording
+                    symptoms to understanding mood changes,
+                    nutrition and self-care, FloWell brings
+                    everything together in one simple space.
+                </p>
+
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('dashboard') }}" class="about-btn">
+                        Explore Your Dashboard →
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('register') }}" class="about-btn">
+                        Begin Your Journey →
+                    </a>
+                {% endif %}
+
+            </div>
+
+            <div class="about-visual">
+
+                <div class="about-flower">🌸</div>
+
+                <div class="about-quote">
+                    <h3>Your Body. Your Rhythm.</h3>
+                    <p>
+                        Every cycle is a journey.
+                        Understand it, embrace it
+                        and care for yourself.
+                    </p>
+                    <span>With love, FloWell ♡</span>
+                </div>
+
+                <div class="floating-flower flower-one">🌷</div>
+                <div class="floating-flower flower-two">🦋</div>
+
+            </div>
+
+        </div>
+
+        <div class="about-highlights">
+
+            <div class="highlight-card">
+                <span>💗</span>
+                <h3>Understand</h3>
+                <p>Learn about your menstrual health.</p>
+            </div>
+
+            <div class="highlight-card">
+                <span>🌼</span>
+                <h3>Track</h3>
+                <p>Keep your cycle and wellness records together.</p>
+            </div>
+
+            <div class="highlight-card">
+                <span>🦋</span>
+                <h3>Care</h3>
+                <p>Build healthy self-care habits.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+
+        <h2>Explore Your Wellness Space</h2>
+
+        <p>Everything you need to understand your body better.</p>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <span>🌷</span>
+                <h3>Period Tracker</h3>
+                <p>Track your menstrual cycle and period dates.</p>
+            </div>
+
+            <div class="feature-card">
+                <span>💗</span>
+                <h3>Symptom Tracker</h3>
+                <p>Record symptoms and understand your patterns.</p>
+            </div>
+
+            <div class="feature-card">
+                <span>🦋</span>
+                <h3>Mood Journal</h3>
+                <p>Keep track of your moods and emotions.</p>
+            </div>
+
+            <div class="feature-card">
+                <span>🥗</span>
+                <h3>Nutrition & Self-care</h3>
+                <p>Explore wellness and healthy food tips.</p>
+            </div>
+
+            <div class="feature-card">
+                <span>✨</span>
+                <h3>Health Insights</h3>
+                <p>Understand your cycle patterns through reports.</p>
+            </div>
+
+            <div class="feature-card">
+                <span>🤖</span>
+                <h3>FloBot</h3>
+                <p>Explore menstrual health information and guidance.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+
+        <h2>Take Care of Yourself 💕</h2>
+
+        <p>
+            Your wellness journey begins with understanding your body.
+        </p>
+
+        {% if session.get('user_id') %}
+            <a href="{{ url_for('dashboard') }}" class="primary-btn">
+                Visit Your Dashboard
+            </a>
+        {% else %}
+            <a href="{{ url_for('register') }}" class="primary-btn">
+                Join FloWell
+            </a>
+        {% endif %}
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>Made with ♡ by Team FloWell 🌸</p>
+        <p>Understand Your Flow. Embrace Your Wellness.</p>
+    </footer>
+
+</body>
+</html>

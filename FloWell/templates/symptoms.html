@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Symptom Tracker | FloWell</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="symptoms-page">
+
+    <!-- Navbar -->
+    <header class="symptoms-topbar">
+
+        <div class="symptoms-brand">
+            🌸 FloWell
+        </div>
+
+        <div class="symptoms-top-actions">
+            <a href="{{ url_for('dashboard') }}" class="symptoms-back">
+                ← Dashboard
+            </a>
+
+            <a href="{{ url_for('logout') }}" class="symptoms-logout">
+                Logout
+            </a>
+        </div>
+
+    </header>
+
+
+    <main class="symptoms-container">
+
+        <!-- Heading -->
+        <section class="symptoms-heading">
+
+            <p class="symptoms-eyebrow">LISTEN TO YOUR BODY</p>
+
+            <h1>Symptom Tracker 💗</h1>
+
+            <p>
+                Track your symptoms, understand your patterns
+                and keep a record of how you feel.
+            </p>
+
+        </section>
+
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="symptoms-messages">
+                    {% for category, message in messages %}
+                        <div class="symptoms-alert {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+
+        <!-- Symptom Form -->
+        <section class="symptoms-form-section">
+
+            <div class="symptoms-section-heading">
+                <div>
+                    <span class="symptoms-section-icon">🌷</span>
+                    <h2>How are you feeling today?</h2>
+                </div>
+
+                <p>Select the symptoms you are experiencing.</p>
+            </div>
+
+
+            <form method="POST"
+                  action="{{ url_for('symptoms') }}"
+                  class="symptoms-form">
+
+
+                <!-- Date -->
+                <div class="symptoms-input-group">
+
+                    <label for="symptom_date">
+                        Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="symptom_date"
+                        name="symptom_date"
+                        value="{{ today_date }}"
+                        max="{{ today_date }}"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Symptoms -->
+                <div class="symptom-selection">
+
+                    <label class="symptom-main-label">
+                        Select Your Symptoms
+                    </label>
+
+                    <div class="symptom-options">
+
+                        {% for symptom in available_symptoms %}
+
+                            <label class="symptom-option">
+
+                                <input
+                                    type="checkbox"
+                                    name="symptoms"
+                                    value="{{ symptom }}"
+                                >
+
+                                <span>{{ symptom }}</span>
+
+                            </label>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- Pain Level -->
+                <div class="symptoms-input-group">
+
+                    <label for="pain_level">
+                        Pain Intensity (0–10)
+                    </label>
+
+                    <select
+                        id="pain_level"
+                        name="pain_level"
+                        required
+                    >
+                        <option value="0">0 - No Pain</option>
+                        <option value="1">1 - Very Mild</option>
+                        <option value="2">2 - Mild</option>
+                        <option value="3">3 - Mild</option>
+                        <option value="4">4 - Moderate</option>
+                        <option value="5">5 - Moderate</option>
+                        <option value="6">6 - Moderate</option>
+                        <option value="7">7 - Severe</option>
+                        <option value="8">8 - Severe</option>
+                        <option value="9">9 - Very Severe</option>
+                        <option value="10">10 - Extreme</option>
+                    </select>
+
+                    <small>
+                        Select the pain intensity you experienced.
+                    </small>
+
+                </div>
+
+
+                <!-- Notes -->
+                <div class="symptoms-input-group">
+
+                    <label for="notes">
+                        Additional Notes (Optional)
+                    </label>
+
+                    <textarea
+                        id="notes"
+                        name="notes"
+                        rows="4"
+                        placeholder="Write anything else you would like to remember..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- Submit -->
+                <button type="submit" class="symptoms-submit-btn">
+                    + Save Symptom Record
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Symptom History -->
+        <section class="symptoms-history-section">
+
+            <div class="symptoms-section-heading">
+
+                <div>
+                    <span class="symptoms-section-icon">📖</span>
+                    <h2>Symptom History</h2>
+                </div>
+
+                <p>Your recently recorded symptoms.</p>
+
+            </div>
+
+
+            {% if symptom_history %}
+
+                <div class="symptoms-history-list">
+
+                    {% for record in symptom_history %}
+
+                        <div class="symptom-history-card">
+
+                            <div class="symptom-history-top">
+
+                                <h3>
+                                    {{ record.date.strftime('%d %B, %Y') }}
+                                </h3>
+
+                                <span class="pain-badge">
+                                    Pain: {{ record.pain_level }}/10
+                                </span>
+
+                            </div>
+
+
+                            <div class="history-symptom-tags">
+
+                                {% for item in record.symptoms %}
+
+                                    <span class="history-symptom-tag">
+                                        {{ item }}
+                                    </span>
+
+                                {% endfor %}
+
+                            </div>
+
+
+                            {% if record.notes %}
+
+                                <p class="history-notes">
+                                    {{ record.notes }}
+                                </p>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="symptoms-empty-state">
+
+                    <div>🌼</div>
+
+                    <h3>No symptom records yet</h3>
+
+                    <p>
+                        Your symptom history will appear here
+                        after you save your first record.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- Wellness Note -->
+        <section class="symptoms-info-note">
+
+            <span>💡</span>
+
+            <div>
+                <h3>Remember</h3>
+
+                <p>
+                    Every person's menstrual experience is different.
+                    Tracking symptoms can help you notice patterns
+                    and share useful information with a healthcare
+                    professional when needed.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="symptoms-footer">
+            Made with 💗 for your well-being | FloWell
+        </footer>
+
+    </main>
+
+</body>
+</html>
