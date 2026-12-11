@@ -192,9 +192,9 @@ FloWell is an educational and wellness tracking application. It does not provide
 
 **Project Type:** MCA Mini Project
 
-**Developed By:** Dnyaneshwari L Lokare
-                  Sana H Shaikh
-                  Pournima A Kadam
+**Developed By:** 1.Dnyaneshwari L Lokare
+                  2.Sana H Shaikh
+                  3.Pournima A Kadam
 
 **GitHub Repository:** https://github.com/dnyaneshwari047-gif/FLOWELL
 
